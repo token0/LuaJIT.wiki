@@ -10,3 +10,45 @@
 `make CFLAGS="-Ofast"`
 
 
+## Install
+
+
+`cp src/luajit /usr/bin/`
+
+`cp src/libluajit.so /usr/lib/`
+
+`cd /usr/bin`
+
+`mv lua lua.bin`
+
+
+
+`cat <<"TAGTEXTFILE" > lua`
+
+`#!/bin/sh`
+
+`if [ -x "/usr/bin/luajit" ]; then`
+
+`exec /usr/bin/luajit "$@"`
+
+`else`
+
+`exec /usr/bin/lua.bin "$@"`
+
+`fi`
+
+`TAGTEXTFILE`
+
+
+`chmod +x lua`
+
+
+
+
+***
+
+
+
+
+
+
